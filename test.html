@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pemeriksaan Mata Online Interaktif</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #1e40af;
+            --secondary: #8b5cf6;
+            --accent: #06b6d4;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --light: #f8fafc;
+            --dark: #1e293b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: white;
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .header {
+            background: var(--primary);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            transform: rotate(30deg);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            position: relative;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .screen {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .screen.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+            animation: fadeInUp 0.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            flex-direction: column;
+            color: white;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 1.1em;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background: var(--light);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+            background: white;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+            position: relative;
+            overflow: hidden;
+            flex: 1;
+            min-width: 160px;
+            max-width: 200px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            height: 56px;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover:not(:disabled)::after {
+            left: 100%;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            box-shadow: 0 4px 15px rgba(108, 117, 125, 0.4);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            box-shadow: 0 6px 20px rgba(108, 117, 125, 0.6);
+        }
+
+        .btn-keluar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 16px 32px;
+            background: linear-gradient(135deg, var(--danger) 0%, #b91c1c 100%);
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+            flex: 1;
+            min-width: 160px;
+            max-width: 200px;
+            text-align: center;
+            height: 56px;
+        }
+
+        .btn-keluar:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.6);
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 35px;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .button-group.left {
+            justify-content: flex-start;
+        }
+
+        .button-group.right {
+            justify-content: flex-end;
+        }
+
+        /* ... (CSS lainnya tetap sama) ... */
+
+        .test-card {
+            background: var(--light);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+            border-left: 6px solid var(--primary);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .test-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        }
+
+        .test-card h3 {
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            font-size: 1.6em;
+        }
+
+        .test-card p {
+            color: #64748b;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        .vision-chart {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            line-height: 2;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s;
+        }
+
+        .vision-chart:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .line-1 { font-size: 52px; font-weight: bold; color: var(--dark); }
+        .line-2 { font-size: 42px; font-weight: bold; color: var(--dark); }
+        .line-3 { font-size: 32px; font-weight: bold; color: var(--dark); }
+        .line-4 { font-size: 24px; font-weight: bold; color: var(--dark); }
+        .line-5 { font-size: 18px; font-weight: bold; color: var(--dark); }
+
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .color-box {
+            width: 100%;
+            height: 120px;
+            border-radius: 16px;
+            cursor: pointer;
+            border: 4px solid transparent;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .color-box::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.1);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .color-box:hover::after {
+            opacity: 1;
+        }
+
+        .color-box:hover {
+            transform: scale(1.05) rotate(2deg);
+            border-color: var(--primary);
+        }
+
+        .color-box.selected {
+            border-color: var(--primary);
+            box-shadow: 0 0 25px rgba(59, 130, 246, 0.6);
+            transform: scale(1.05);
+        }
+
+        .color-box.selected::after {
+            opacity: 0;
+        }
+
+        .reference-color {
+            padding: 50px;
+            border-radius: 16px;
+            margin: 25px 0;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: background-color 0.5s ease;
+            border: 3px solid white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reference-color::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: translateX(-100%);
+        }
+
+        .reference-color.animate::before {
+            animation: shine 1.5s ease;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .reference-color h4 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            color: white;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .color-name {
+            font-size: 1.4em;
+            font-weight: bold;
+            text-transform: uppercase;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 20px;
+            border-radius: 30px;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+            color: white;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .astigmatism-chart {
+            width: 320px;
+            height: 320px;
+            margin: 25px auto;
+            position: relative;
+            background: white;
+            border-radius: 50%;
+            border: 3px solid var(--dark);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .astigmatism-chart:hover {
+            transform: scale(1.03);
+        }
+
+        .line {
+            position: absolute;
+            width: 3px;
+            height: 150px;
+            background: var(--dark);
+            left: 50%;
+            top: 50%;
+            transform-origin: center;
+            transition: all 0.3s;
+        }
+
+        .line:hover {
+            background: var(--primary);
+            width: 4px;
+        }
+
+        .contrast-text {
+            padding: 25px;
+            margin: 15px 0;
+            border-radius: 16px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contrast-text::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.1);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .contrast-text:hover::before {
+            opacity: 1;
+        }
+
+        .contrast-text:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .contrast-text.selected {
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+            transform: scale(1.02);
+        }
+
+        .progress-container {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-bottom: 15px;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+            transition: width 0.5s ease;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: progressShine 2s infinite;
+        }
+
+        @keyframes progressShine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .result-summary {
+            background: var(--light);
+            padding: 35px;
+            border-radius: 20px;
+            margin-top: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border-left: 6px solid var(--primary);
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            margin: 18px 0;
+            background: white;
+            border-radius: 14px;
+            border-left: 5px solid var(--primary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .result-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .radio-option {
+            flex: 1;
+            min-width: 160px;
+            position: relative;
+        }
+
+        .radio-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .radio-option label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: white;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid #e2e8f0;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .radio-option label:hover {
+            border-color: var(--primary);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .radio-option input[type="radio"]:checked + label {
+            background: linear-gradient(135deg, #e0f2fe, #dbeafe);
+            border-color: var(--primary);
+            color: var(--primary-dark);
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .test-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.1));
+        }
+
+        .instruction-box {
+            background: linear-gradient(135deg, #e0f2fe, #dbeafe);
+            padding: 20px;
+            border-radius: 14px;
+            margin: 20px 0;
+            border-left: 5px solid var(--accent);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .instruction-box p {
+            margin: 0;
+            color: var(--dark);
+            font-size: 1.1em;
+        }
+
+        .eye-selection {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .eye-option {
+            flex: 1;
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid #e2e8f0;
+            font-weight: 500;
+        }
+
+        .eye-option:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.2);
+        }
+
+        .eye-option.selected {
+            background: linear-gradient(135deg, #e0f2fe, #dbeafe);
+            border-color: var(--primary);
+            color: var(--primary-dark);
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            background-color: var(--primary);
+            opacity: 0;
+            z-index: 1000;
+        }
+
+        .timer {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .score-display {
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 20px 0;
+            color: var(--primary-dark);
+        }
+
+        .feedback-message {
+            text-align: center;
+            padding: 15px;
+            border-radius: 12px;
+            margin: 15px 0;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s;
+        }
+
+        .positive {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 2px solid var(--success);
+        }
+
+        .negative {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 2px solid var(--danger);
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 25px;
+            }
+
+            .color-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .radio-group {
+                flex-direction: column;
+            }
+
+            .eye-selection {
+                flex-direction: column;
+            }
+            
+            .button-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .btn, .btn-keluar {
+                max-width: 100%;
+                width: 100%;
+                min-width: auto;
+            }
+            
+            .button-group {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <p>Menyimpan hasil tes...</p>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-eye"></i> Pemeriksaan Mata Online Interaktif</h1>
+            <p>Tes penglihatan komprehensif dengan pengalaman yang menyenangkan dan menarik</p>
+        </div>
+
+        <div class="content">
+            <div class="progress-container">
+                <div class="progress-text">Langkah <span id="currentStep">1</span> dari <span id="totalSteps">7</span></div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar"></div>
+                </div>
+            </div>
+
+            <!-- Screen 1: Data Pasien -->
+            <div class="screen active" id="screen1">
+                <h2><i class="fas fa-user-circle"></i> Data Pasien</h2>
+                <p style="margin-bottom: 25px; color: #64748b;">Silakan isi data Anda untuk memulai petualangan pemeriksaan mata</p>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-signature"></i> Nama Lengkap *</label>
+                    <input type="text" id="nama" placeholder="Masukkan nama lengkap Anda" required>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Email *</label>
+                    <input type="email" id="email" placeholder="contoh@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-birthday-cake"></i> Usia *</label>
+                    <input type="number" id="usia" min="1" max="120" placeholder="Masukkan usia Anda" required>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-venus-mars"></i> Jenis Kelamin *</label>
+                    <select id="gender" required>
+                        <option value="">Pilih jenis kelamin...</option>
+                        <option value="L">Laki-laki</option>
+                        <option value="P">Perempuan</option>
+                    </select>
+                </div>
+
+                <div class="button-container">
+                    <div class="button-group left">
+                        <a href="index.php" class="btn-keluar"><i class="fas fa-times"></i> Batal</a>
+                    </div>
+                    <div class="button-group right">
+                        <button class="btn" onclick="nextScreen(1)"><i class="fas fa-play"></i> Mulai Tes</button>
+                    </div>
+                </div>
+            </div>
+                
+            <!-- Screen 2: Tes Ketajaman Penglihatan -->
+            <div class="screen" id="screen2">
+                <div class="test-card">
+                    <div class="test-icon floating"><i class="fas fa-eye"></i></div>
+                    <h3>Tes 1: Ketajaman Penglihatan</h3>
+                    <div class="instruction-box">
+                        <p><strong><i class="fas fa-info-circle"></i> Instruksi:</strong> Tutup satu mata dengan tangan, lalu baca huruf dari atas ke bawah sejauh yang Anda bisa. Ulangi untuk mata yang lain.</p>
+                    </div>
+                    
+                    <div class="vision-chart pulse">
+                        <div class="line-1">E</div>
+                        <div class="line-2">F P</div>
+                        <div class="line-3">T O Z</div>
+                        <div class="line-4">L P E D</div>
+                        <div class="line-5">P E C F D</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-eye"></i> Baris terakhir yang dapat Anda baca dengan jelas (Mata Kanan)</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" name="visus_kanan" value="1" id="vk1">
+                                <label for="vk1">Baris 1</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="visus_kanan" value="2" id="vk2">
+                                <label for="vk2">Baris 2</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="visus_kanan" value="3" id="vk3">
+                                <label for="vk3">Baris 3</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="visus_kanan" value="4" id="vk4">
+                                <label for="vk4">Baris 4</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="visus_kanan" value="5" id="vk5">
+                                <label for="vk5">Baris 5</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-eye"></i> Baris terakhir yang dapat Anda baca dengan jelas (Mata Kiri)</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" name="visus_kiri" value="1" id="vl1">
+                                <label for="vl1">Baris 1</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="visus_kiri" value="2" id="vl2">
+                                <label for="vl2">Baris 2</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="visus_kiri" value="3" id="vl3">
+                                <label for="vl3">Baris 3</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="visus_kiri" value="4" id="vl4">
+                                <label for="vl4">Baris 4</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="visus_kiri" value="5" id="vl5">
+                                <label for="vl5">Baris 5</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-container">
+                    <div class="button-group left">
+                        <button class="btn btn-secondary" onclick="prevScreen(2)"><i class="fas fa-arrow-left"></i> Kembali</button>
+                    </div>
+                    <div class="button-group right">
+                        <button class="btn" onclick="nextScreen(2)">Lanjut <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 3: Tes Buta Warna -->
+            <div class="screen" id="screen3">
+                <div class="test-card">
+                    <div class="test-icon floating"><i class="fas fa-palette"></i></div>
+                    <h3>Tes 2: Penglihatan Warna</h3>
+                    <div class="instruction-box">
+                        <p><strong><i class="fas fa-info-circle"></i> Instruksi:</strong> Pilih warna yang paling mirip dengan warna referensi di bawah ini. Warna akan berubah setiap tes!</p>
+                    </div>
+                    
+                    <div class="reference-color" id="referenceColor">
+                        <h4>Warna Referensi</h4>
+                        <div class="color-name" id="colorName"></div>
+                    </div>
+
+                    <div class="color-grid">
+                        <div class="color-box" id="color1" onclick="selectColor(this, 'color1')"></div>
+                        <div class="color-box" id="color2" onclick="selectColor(this, 'color2')"></div>
+                        <div class="color-box" id="color3" onclick="selectColor(this, 'color3')"></div>
+                        <div class="color-box" id="color4" onclick="selectColor(this, 'color4')"></div>
+                    </div>
+
+                    <div id="color-feedback" class="feedback-message"></div>
+
+                    <input type="hidden" id="color_test" value="">
+                </div>
+
+                <div class="button-container">
+                    <div class="button-group left">
+                        <button class="btn btn-secondary" onclick="prevScreen(3)"><i class="fas fa-arrow-left"></i> Kembali</button>
+                    </div>
+                    <div class="button-group right">
+                        <button class="btn" onclick="nextScreen(3)">Lanjut <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 4: Tes Astigmatisme -->
+            <div class="screen" id="screen4">
+                <div class="test-card">
+                    <div class="test-icon floating"><i class="fas fa-crosshairs"></i></div>
+                    <h3>Tes 3: Astigmatisme</h3>
+                    <div class="instruction-box">
+                        <p><strong><i class="fas fa-info-circle"></i> Instruksi:</strong> Perhatikan gambar di bawah. Apakah semua garis terlihat sama gelapnya atau ada yang lebih gelap/kabur?</p>
+                    </div>
+                    
+                    <div class="astigmatism-chart" id="astigmatismChart"></div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-question-circle"></i> Apakah ada garis yang terlihat lebih gelap atau kabur?</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" name="astigmatism" value="ya" id="ast_ya">
+                                <label for="ast_ya">Ya, ada yang lebih gelap/kabur</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="astigmatism" value="tidak" id="ast_tidak">
+                                <label for="ast_tidak">Tidak, semua sama</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-container">
+                    <div class="button-group left">
+                        <button class="btn btn-secondary" onclick="prevScreen(4)"><i class="fas fa-arrow-left"></i> Kembali</button>
+                    </div>
+                    <div class="button-group right">
+                        <button class="btn" onclick="nextScreen(4)">Lanjut <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 5: Tes Kontras -->
+            <div class="screen" id="screen5">
+                <div class="test-card">
+                    <div class="test-icon floating"><i class="fas fa-adjust"></i></div>
+                    <h3>Tes 4: Sensitivitas Kontras</h3>
+                    <div class="instruction-box">
+                        <p><strong><i class="fas fa-info-circle"></i> Instruksi:</strong> Pilih teks yang paling mudah Anda baca di bawah ini.</p>
+                    </div>
+                    
+                    <div class="contrast-text" style="background: #CCC; color: #999;" onclick="selectContrast(this, 'tinggi')">
+                        <input type="radio" name="contrast" value="tinggi" id="c_tinggi">
+                        <label for="c_tinggi">KONTRAS TINGGI</label>
+                    </div>
+
+                    <div class="contrast-text" style="background: #666; color: #FFF;" onclick="selectContrast(this, 'sedang')">
+                        <input type="radio" name="contrast" value="sedang" id="c_sedang">
+                        <label for="c_sedang">KONTRAS SEDANG</label>
+                    </div>
+
+                    <div class="contrast-text" style="background: #000; color: #FFF;" onclick="selectContrast(this, 'rendah')">
+                        <input type="radio" name="contrast" value="rendah" id="c_rendah">
+                        <label for="c_rendah">KONTRAS RENDAH</label>
+                    </div>
+                </div>
+
+                <div class="button-container">
+                    <div class="button-group left">
+                        <button class="btn btn-secondary" onclick="prevScreen(5)"><i class="fas fa-arrow-left"></i> Kembali</button>
+                    </div>
+                    <div class="button-group right">
+                        <button class="btn" onclick="nextScreen(5)">Lanjut <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 6: Tes Penglihatan Malam -->
+            <div class="screen" id="screen6">
+                <div class="test-card">
+                    <div class="test-icon floating"><i class="fas fa-moon"></i></div>
+                    <h3>Tes 5: Adaptasi Gelap</h3>
+                    <div class="instruction-box">
+                        <p><strong><i class="fas fa-info-circle"></i> Instruksi:</strong> Jawab pertanyaan berikut berdasarkan pengalaman penglihatan Anda dalam kondisi cahaya rendah.</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-lightbulb"></i> Apakah Anda kesulitan melihat dalam cahaya redup?</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" name="night_vision" value="tidak" id="nv_tidak">
+                                <label for="nv_tidak">Tidak ada masalah</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="night_vision" value="sedikit" id="nv_sedikit">
+                                <label for="nv_sedikit">Sedikit kesulitan</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="night_vision" value="sering" id="nv_sering">
+                                <label for="nv_sering">Sering kesulitan</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-sun"></i> Apakah Anda melihat lingkaran cahaya (halo) di sekitar lampu?</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" name="halo" value="tidak" id="halo_tidak">
+                                <label for="halo_tidak">Tidak pernah</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="halo" value="kadang" id="halo_kadang">
+                                <label for="halo_kadang">Kadang-kadang</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="halo" value="sering" id="halo_sering">
+                                <label for="halo_sering">Sering</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-container">
+                    <div class="button-group left">
+                        <button class="btn btn-secondary" onclick="prevScreen(6)"><i class="fas fa-arrow-left"></i> Kembali</button>
+                    </div>
+                    <div class="button-group right">
+                        <button class="btn" id="submitButton" onclick="submitTest()"><i class="fas fa-trophy"></i> Selesai & Lihat Hasil</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 7: Hasil -->
+            <div class="screen" id="screen7">
+                <h2><i class="fas fa-award"></i> Hasil Pemeriksaan</h2>
+                <div class="score-display" id="scoreDisplay"></div>
+                <div class="result-summary" id="resultSummary">
+                    <!-- Results will be displayed here -->
+                </div>
+                <div class="button-container">
+                    <div class="button-group left">
+                        <a href="index.php" class="btn-keluar"><i class="fas fa-home"></i> Keluar</a>
+                    </div>
+                    <div class="button-group right">
+                        <button class="btn" onclick="location.reload()"><i class="fas fa-redo"></i> Tes Lagi</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentScreen = 1;
+        const totalScreens = 7;
+        let selectedColor = '';
+        let correctColorId = '';
+        let score = 0;
+        let maxScore = 5;
+        let colorNames = {
+            merah: 'Merah',
+            hijau: 'Hijau',
+            biru: 'Biru',
+            kuning: 'Kuning',
+            ungu: 'Ungu',
+            oranye: 'Oranye',
+            coklat: 'Coklat',
+            pink: 'Pink',
+            cyan: 'Cyan',
+            magenta: 'Magenta'
+        };
+
+        // Initialize astigmatism chart
+        function initAstigmatismChart() {
+            const chart = document.getElementById('astigmatismChart');
+            for (let i = 0; i < 12; i++) {
+                const line = document.createElement('div');
+                line.className = 'line';
+                line.style.transform = `translate(-50%, -50%) rotate(${i * 15}deg)`;
+                chart.appendChild(line);
+            }
+        }
+
+        // Generate random colors for color test
+        function generateColorTest() {
+            // Reset selection
+            selectedColor = '';
+            document.querySelectorAll('.color-box').forEach(box => {
+                box.classList.remove('selected');
+            });
+            
+            const feedback = document.getElementById('color-feedback');
+            feedback.textContent = '';
+            feedback.className = 'feedback-message';
+            
+            // Get all color keys
+            const colorKeys = Object.keys(colorNames);
+            
+            // Select a random color as the correct one
+            const randomIndex = Math.floor(Math.random() * colorKeys.length);
+            const correctColor = colorKeys[randomIndex];
+            correctColorId = 'color' + (Math.floor(Math.random() * 4) + 1);
+            
+            // Set reference color with animation
+            const referenceColor = document.getElementById('referenceColor');
+            const colorName = document.getElementById('colorName');
+            
+            // Add animation class
+            referenceColor.classList.add('animate');
+            setTimeout(() => {
+                referenceColor.classList.remove('animate');
+            }, 1500);
+            
+            referenceColor.style.backgroundColor = getColorValue(correctColor);
+            colorName.textContent = colorNames[correctColor];
+            
+            // Set colors for all boxes
+            const usedColors = [correctColor];
+            
+            for (let i = 1; i <= 4; i++) {
+                const box = document.getElementById('color' + i);
+                
+                if (i.toString() === correctColorId.slice(-1)) {
+                    // This is the correct color box
+                    box.style.backgroundColor = getColorValue(correctColor);
+                    box.setAttribute('data-color', correctColor);
+                } else {
+                    // Select a different random color
+                    let randomColor;
+                    do {
+                        const randomIndex = Math.floor(Math.random() * colorKeys.length);
+                        randomColor = colorKeys[randomIndex];
+                    } while (usedColors.includes(randomColor));
+                    
+                    usedColors.push(randomColor);
+                    box.style.backgroundColor = getColorValue(randomColor);
+                    box.setAttribute('data-color', randomColor);
+                }
+                
+                // Add entrance animation
+                box.style.opacity = '0';
+                box.style.transform = 'scale(0.8)';
+                setTimeout(() => {
+                    box.style.opacity = '1';
+                    box.style.transform = 'scale(1)';
+                }, i * 200);
+            }
+        }
+
+        // Get color value from color name
+        function getColorValue(colorName) {
+            const colorMap = {
+                merah: '#dc1f1f',
+                hijau: '#08ad4a',
+                biru: '#5ca8e7',
+                kuning: '#FFD93D',
+                ungu: '#8a2be2',
+                oranye: '#ff7b00',
+                coklat: '#8B4513',
+                pink: '#ff69b4',
+                cyan: '#00FFFF',
+                magenta: '#FF00FF'
+            };
+            return colorMap[colorName] || '#dc1f1f';
+        }
+
+        function updateProgress() {
+            const progress = ((currentScreen - 1) / (totalScreens - 1)) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('currentStep').textContent = currentScreen;
+            document.getElementById('totalSteps').textContent = totalScreens;
+        }
+
+        function nextScreen(screen) {
+            if (!validateScreen(screen)) {
+                alert('Mohon lengkapi semua pertanyaan sebelum melanjutkan');
+                return;
+            }
+
+            // Add exit animation
+            const currentScreenEl = document.getElementById('screen' + screen);
+            currentScreenEl.style.opacity = '0';
+            currentScreenEl.style.transform = 'translateY(-20px)';
+            
+            setTimeout(() => {
+                currentScreenEl.classList.remove('active');
+                currentScreen = screen + 1;
+                const nextScreenEl = document.getElementById('screen' + currentScreen);
+                nextScreenEl.classList.add('active');
+                updateProgress();
+                window.scrollTo(0, 0);
+
+                if (currentScreen === 3) {
+                    // Generate new color test when entering screen 3
+                    generateColorTest();
+                } else if (currentScreen === 4) {
+                    initAstigmatismChart();
+                }
+            }, 300);
+        }
+
+        function prevScreen(screen) {
+            // Add exit animation
+            const currentScreenEl = document.getElementById('screen' + screen);
+            currentScreenEl.style.opacity = '0';
+            currentScreenEl.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                currentScreenEl.classList.remove('active');
+                currentScreen = screen - 1;
+                const prevScreenEl = document.getElementById('screen' + currentScreen);
+                prevScreenEl.classList.add('active');
+                updateProgress();
+                window.scrollTo(0, 0);
+            }, 300);
+        }
+
+        function validateScreen(screen) {
+            switch(screen) {
+                case 1:
+                    return document.getElementById('nama').value &&
+                           document.getElementById('email').value &&
+                           document.getElementById('usia').value &&
+                           document.getElementById('gender').value;
+                case 2:
+                    return document.querySelector('input[name="visus_kanan"]:checked') &&
+                           document.querySelector('input[name="visus_kiri"]:checked');
+                case 3:
+                    return selectedColor !== '';
+                case 4:
+                    return document.querySelector('input[name="astigmatism"]:checked');
+                case 5:
+                    return document.querySelector('input[name="contrast"]:checked');
+                case 6:
+                    return document.querySelector('input[name="night_vision"]:checked') &&
+                           document.querySelector('input[name="halo"]:checked');
+                default:
+                    return true;
+            }
+        }
+
+        function selectColor(element, colorId) {
+            document.querySelectorAll('.color-box').forEach(box => {
+                box.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            selectedColor = element.getAttribute('data-color');
+            document.getElementById('color_test').value = selectedColor;
+            
+        }
+
+        function selectContrast(element, value) {
+            document.querySelectorAll('.contrast-text').forEach(text => {
+                text.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            
+            // Find and check the radio button
+            const radio = element.querySelector('input[type="radio"]');
+            radio.checked = true;
+        }
+
+        function showLoading() {
+            document.getElementById('loadingOverlay').style.display = 'flex';
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingOverlay').style.display = 'none';
+        }
+
+        function createConfetti() {
+            const colors = ['#3b82f6', '#8b5cf6', '#06b6d4', '#10b981', '#f59e0b', '#ef4444'];
+            const container = document.body;
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-10px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                confetti.style.width = Math.random() * 15 + 10 + 'px';
+                confetti.style.height = Math.random() * 15 + 10 + 'px';
+                container.appendChild(confetti);
+                
+                // Animate confetti
+                const animation = confetti.animate([
+                    { top: '-10px', opacity: 1, transform: `rotate(0deg) scale(1)` },
+                    { top: Math.random() * 100 + 50 + 'vh', opacity: 1, transform: `rotate(${Math.random() * 360}deg) scale(1)` },
+                    { top: '100vh', opacity: 0, transform: `rotate(${Math.random() * 720}deg) scale(0.5)` }
+                ], {
+                    duration: Math.random() * 3000 + 2000,
+                    easing: 'cubic-bezier(0.1, 0.8, 0.2, 1)'
+                });
+                
+                // Remove confetti after animation
+                animation.onfinish = () => {
+                    confetti.remove();
+                };
+            }
+        }
+
+        function submitTest() {
+            if (!validateScreen(6)) {
+                alert('Mohon lengkapi semua pertanyaan');
+                return;
+            }
+
+            // Disable submit button to prevent multiple submissions
+            const submitButton = document.getElementById('submitButton');
+            submitButton.disabled = true;
+            submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
+
+            // Show loading overlay
+            showLoading();
+
+            // Calculate additional points
+            const visusKanan = parseInt(document.querySelector('input[name="visus_kanan"]:checked').value);
+            const visusKiri = parseInt(document.querySelector('input[name="visus_kiri"]:checked').value);
+            
+            if (visusKanan >= 4 && visusKiri >= 4) {
+                score++;
+            }
+            
+            if (document.querySelector('input[name="astigmatism"]:checked').value === 'tidak') {
+                score++;
+            }
+            
+            if (document.querySelector('input[name="contrast"]:checked').value === 'tinggi') {
+                score++;
+            }
+            
+            if (document.querySelector('input[name="night_vision"]:checked').value === 'tidak') {
+                score++;
+            }
+
+            const data = {
+                nama: document.getElementById('nama').value,
+                email: document.getElementById('email').value,
+                usia: document.getElementById('usia').value,
+                gender: document.getElementById('gender').value,
+                visus_kanan: visusKanan,
+                visus_kiri: visusKiri,
+                color_test: selectedColor,
+                astigmatism: document.querySelector('input[name="astigmatism"]:checked').value,
+                contrast: document.querySelector('input[name="contrast"]:checked').value,
+                night_vision: document.querySelector('input[name="night_vision"]:checked').value,
+                halo: document.querySelector('input[name="halo"]:checked').value,
+                score: score,
+                max_score: maxScore,
+                test_date: new Date().toISOString()
+            };
+
+            // Send data to server
+            fetch('save_test.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
+            .then(result => {
+                if (result.success) {
+                    // Add server data to display
+                    data.saved_id = result.data?.id || 'N/A';
+                    data.saved_at = result.data?.created_at || new Date().toLocaleString();
+                    
+                    displayResults(data);
+                    document.getElementById('screen6').classList.remove('active');
+                    currentScreen = 7;
+                    document.getElementById('screen7').classList.add('active');
+                    updateProgress();
+                    window.scrollTo(0, 0);
+                    
+                    // Create confetti for good scores
+                    if (score >= 4) {
+                        createConfetti();
+                    }
+                } else {
+                    throw new Error(result.message || 'Unknown error occurred');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Terjadi kesalahan saat menyimpan data: ' + error.message);
+                // Fallback - show results even if save fails
+                displayResults(data);
+                document.getElementById('screen6').classList.remove('active');
+                currentScreen = 7;
+                document.getElementById('screen7').classList.add('active');
+                updateProgress();
+                window.scrollTo(0, 0);
+            })
+            .finally(() => {
+                hideLoading();
+                submitButton.disabled = false;
+                submitButton.innerHTML = '<i class="fas fa-trophy"></i> Selesai & Lihat Hasil';
+            });
+        }
+
+        function displayResults(data) {
+            const resultDiv = document.getElementById('resultSummary');
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            
+            // Calculate vision score
+            const visionScore = (data.visus_kanan + data.visus_kiri) / 2;
+            let visionStatus = '';
+            if (visionScore >= 4) {
+                visionStatus = 'Baik';
+            } else if (visionScore >= 2) {
+                visionStatus = 'Cukup';
+            } else {
+                visionStatus = 'Perlu pemeriksaan lebih lanjut';
+            }
+            
+            // Check if color test was correct
+            const colorCorrect = selectedColor === document.getElementById(correctColorId).getAttribute('data-color');
+            
+            // // Display score
+            // scoreDisplay.innerHTML = `Skor Anda: <span style="color: ${score >= 4 ? '#10b981' : score >= 3 ? '#f59e0b' : '#ef4444'}">${data.score}/${data.max_score}</span>`;
+            
+            let html = `
+                <h3>Hai ${data.nama}!</h3>
+                <p style="margin-bottom: 20px;">Berikut hasil pemeriksaan mata Anda:</p>
+                
+                <div class="result-item">
+                    <div>
+                        <strong><i class="fas fa-eye"></i> Ketajaman Penglihatan</strong>
+                        <p style="margin-top: 5px; color: #666; font-size: 0.9em;">Mata Kanan: Baris ${data.visus_kanan} | Mata Kiri: Baris ${data.visus_kiri}</p>
+                    </div>
+                    <span style="font-weight: bold; color: ${visionScore >= 4 ? '#10b981' : visionScore >= 2 ? '#f59e0b' : '#ef4444'}">${visionStatus}</span>
+                </div>
+                
+                <div class="result-item">
+                    <div>
+                        <strong><i class="fas fa-palette"></i> Tes Warna</strong>
+                        <p style="margin-top: 5px; color: #666; font-size: 0.9em;">Anda memilih warna ${colorNames[data.color_test] || data.color_test}</p>
+                    </div>
+                    <span style="font-weight: bold; color: ${colorCorrect ? '#10b981' : '#ef4444'}">${colorCorrect ? '✅ Normal' : '⚠️ Perlu pemeriksaan'}</span>
+                </div>
+                
+                <div class="result-item">
+                    <div>
+                        <strong><i class="fas fa-crosshairs"></i> Astigmatisme</strong>
+                        <p style="margin-top: 5px; color: #666; font-size: 0.9em;">${data.astigmatism === 'tidak' ? 'Tidak ada indikasi' : 'Ada indikasi astigmatisme'}</p>
+                    </div>
+                    <span style="font-weight: bold; color: ${data.astigmatism === 'tidak' ? '#10b981' : '#ef4444'}">${data.astigmatism === 'tidak' ? '✅ Normal' : '⚠️ Perlu pemeriksaan'}</span>
+                </div>
+                
+                <div class="result-item">
+                    <div>
+                        <strong><i class="fas fa-adjust"></i> Sensitivitas Kontras</strong>
+                        <p style="margin-top: 5px; color: #666; font-size: 0.9em;">Kontras ${data.contrast}</p>
+                    </div>
+                    <span style="font-weight: bold; color: ${data.contrast === 'tinggi' ? '#10b981' : data.contrast === 'sedang' ? '#f59e0b' : '#ef4444'}">${data.contrast === 'tinggi' ? '✅ Baik' : data.contrast === 'sedang' ? '⚠️ Cukup' : '⚠️ Perlu pemeriksaan'}</span>
+                </div>
+                
+                <div class="result-item">
+                    <div>
+                        <strong><i class="fas fa-moon"></i> Penglihatan Malam</strong>
+                        <p style="margin-top: 5px; color: #666; font-size: 0.9em;">${data.night_vision === 'tidak' ? 'Tidak ada keluhan' : data.night_vision === 'sedikit' ? 'Sedikit kesulitan' : 'Sering kesulitan'}</p>
+                    </div>
+                    <span style="font-weight: bold; color: ${data.night_vision === 'tidak' ? '#10b981' : data.night_vision === 'sedikit' ? '#f59e0b' : '#ef4444'}">${data.night_vision === 'tidak' ? '✅ Normal' : '⚠️ Ada keluhan'}</span>
+                </div>`;
+
+            // Add server info if available
+            if (data.saved_id) {
+                html += `
+                <div class="result-item">
+                    <div>
+                        <strong><i class="fas fa-database"></i> Informasi Penyimpanan</strong>
+                        <p style="margin-top: 5px; color: #666; font-size: 0.9em;">ID: ${data.saved_id} | Disimpan: ${data.saved_at}</p>
+                    </div>
+                    <span style="font-weight: bold; color: #10b981">✅ Tersimpan</span>
+                </div>`;
+            }
+
+            html += `
+                <div style="margin-top: 30px; padding: 20px; background: #e0f2fe; border-radius: 14px; border-left: 5px solid var(--accent);">
+                    <h4 style="color: var(--primary-dark); margin-bottom: 10px;"><i class="fas fa-clipboard-list"></i> Rekomendasi</h4>
+                    <p style="margin-bottom: 10px;">Berdasarkan hasil tes, ${getRecommendation(data, colorCorrect)}</p>
+                    <p><strong><i class="fas fa-exclamation-triangle"></i> Catatan Penting:</strong> Ini adalah tes skrining awal. Untuk diagnosis yang akurat, silakan konsultasi dengan dokter mata profesional.</p>
+                </div>
+            `;
+            
+            resultDiv.innerHTML = html;
+        }
+
+        function getRecommendation(data, colorCorrect) {
+            let issues = [];
+            
+            if (parseInt(data.visus_kanan) < 3 || parseInt(data.visus_kiri) < 3) {
+                issues.push("ketajaman penglihatan");
+            }
+            
+            if (!colorCorrect) {
+                issues.push("penglihatan warna");
+            }
+            
+            if (data.astigmatism === 'ya') {
+                issues.push("astigmatisme");
+            }
+            
+            if (data.contrast === 'rendah') {
+                issues.push("sensitivitas kontras");
+            }
+            
+            if (data.night_vision !== 'tidak') {
+                issues.push("penglihatan malam");
+            }
+            
+            if (issues.length === 0) {
+                return "penglihatan Anda tampak dalam kondisi baik. Tetap jaga kesehatan mata dengan pemeriksaan rutin.";
+            } else {
+                return `disarankan untuk melakukan pemeriksaan lebih lanjut terkait ${issues.join(", ")}.`;
+            }
+        }
+
+        // Initialize
+        updateProgress();
+    </script>
+</body>
+</html>
