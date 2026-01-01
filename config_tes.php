@@ -3,15 +3,14 @@
  * File Konfigurasi Sistem Pemeriksaan Mata
  * File: config.php
  * 
- * File ini berisi semua konfigurasi database dan fungsi helper
- * yang digunakan di seluruh aplikasi
+ * File ini berisi semua konfigurasi database
  */
 
 // ==================== KONFIGURASI DATABASE ====================
 
 define('DB_HOST', 'localhost');
 define('DB_USER', 'root');
-define('DB_PASS', ''); // Kosongkan jika tidak ada password
+define('DB_PASS', ''); 
 define('DB_NAME', 'visihealth');
 define('DB_CHARSET', 'utf8mb4');
 define('DB_PORT', 3306); // Port default MySQL
@@ -37,8 +36,7 @@ error_reporting(E_ALL);
 // ==================== FUNGSI DATABASE ====================
 
 /**
- * Fungsi untuk koneksi ke database
- * @return mysqli Database connection object
+ * @return mysqli
  */
 function getDatabaseConnection() {
     try {

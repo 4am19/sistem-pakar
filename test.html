@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>Pemeriksaan Mata Online Interaktif</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -252,6 +252,34 @@
             box-shadow: 0 6px 20px rgba(239, 68, 68, 0.6);
         }
 
+        .btn-pdf {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 16px 32px;
+            background: linear-gradient(135deg, #14b8a6 0%, #10b981 100%);
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+            flex: 1;
+            min-width: 160px;
+            max-width: 200px;
+            text-align: center;
+            height: 56px;
+        }
+
+        .btn-pdf:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.6);
+        }
+
         .button-container {
             display: flex;
             justify-content: space-between;
@@ -274,8 +302,6 @@
         .button-group.right {
             justify-content: flex-end;
         }
-
-        /* ... (CSS lainnya tetap sama) ... */
 
         .test-card {
             background: var(--light);
@@ -721,18 +747,6 @@
             z-index: 1000;
         }
 
-        .timer {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            background: var(--primary);
-            color: white;
-            padding: 10px 15px;
-            border-radius: 50px;
-            font-weight: bold;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-        }
-
         .score-display {
             text-align: center;
             font-size: 1.5em;
@@ -785,7 +799,7 @@
                 gap: 15px;
             }
             
-            .btn, .btn-keluar {
+            .btn, .btn-keluar, .btn-pdf {
                 max-width: 100%;
                 width: 100%;
                 min-width: auto;
@@ -796,10 +810,244 @@
                 justify-content: center;
             }
         }
+
+        /* ============================================
+           IMPROVED PDF STYLING - KOMPLET DAN RAPI
+           ============================================ */
+        #pdfPrintContainer {
+            display: none;
+            width: 210mm;
+            min-height: 297mm;
+            padding: 15mm 12mm;
+            box-sizing: border-box;
+            background: white;
+            color: #1e293b;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 10pt;
+            line-height: 1.6;
+        }
+
+        .pdf-header {
+            text-align: center;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #3b82f6;
+        }
+
+        .pdf-title {
+            font-size: 22pt;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+
+        .pdf-sub {
+            font-size: 9pt;
+            color: #64748b;
+            font-style: italic;
+        }
+
+        .pdf-section {
+            margin-top: 16px;
+            page-break-inside: avoid;
+        }
+
+        .pdf-section h4 {
+            font-size: 13pt;
+            font-weight: 700;
+            color: #1e40af;
+            margin-bottom: 10px;
+            padding-bottom: 4px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .pdf-info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 8px 0 12px 0;
+            background: #f8fafc;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .pdf-info-table tr {
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .pdf-info-table tr:last-child {
+            border-bottom: none;
+        }
+
+        .pdf-info-table td {
+            padding: 8px 12px;
+            font-size: 9.5pt;
+        }
+
+        .pdf-info-table td:first-child {
+            width: 35%;
+            font-weight: 600;
+            color: #475569;
+            background: #f1f5f9;
+        }
+
+        .pdf-info-table td:last-child {
+            color: #0f172a;
+        }
+
+        .pdf-results-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+
+        .pdf-results-table thead tr {
+            background: #f1f5f9;
+            border-bottom: 2px solid #cbd5e1;
+        }
+
+        .pdf-results-table th {
+            padding: 8px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 9.5pt;
+            color: #1e293b;
+        }
+
+        .pdf-results-table td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 9.5pt;
+        }
+
+        .pdf-results-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .pdf-results-table .result-name {
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .pdf-results-table .result-detail {
+            color: #64748b;
+            font-size: 8.5pt;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .pdf-results-table .result-status {
+            text-align: center;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 9pt;
+        }
+
+        .pdf-results-table .status-baik {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .pdf-results-table .status-cukup {
+            background: #fed7aa;
+            color: #92400e;
+        }
+
+        .pdf-results-table .status-perlu {
+            background: #fecaca;
+            color: #991b1b;
+        }
+
+        .pdf-analysis-box {
+            background: #f1f5f9;
+            padding: 12px;
+            border-radius: 6px;
+            border-left: 4px solid #8b5cf6;
+            margin: 12px 0;
+            page-break-inside: avoid;
+        }
+
+        .pdf-analysis-box h5 {
+            font-size: 10.5pt;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 6px;
+        }
+
+        .pdf-analysis-box p {
+            margin: 4px 0;
+            color: #334155;
+            font-size: 9.5pt;
+        }
+
+        .pdf-analysis-box ul {
+            margin: 6px 0 6px 18px;
+            padding: 0;
+        }
+
+        .pdf-analysis-box li {
+            margin-bottom: 4px;
+            color: #334155;
+            font-size: 9pt;
+        }
+
+        .pdf-score-box {
+            display: inline-block;
+            background: #dbeafe;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: 700;
+            color: #1e40af;
+            margin: 6px 0;
+        }
+
+        .pdf-recommendation {
+            background: #dbeafe;
+            border-left: 5px solid #3b82f6;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 14px 0;
+            font-weight: 600;
+            color: #1e40af;
+            font-size: 9.5pt;
+            page-break-inside: avoid;
+        }
+
+        .pdf-issues {
+            background: #fffbeb;
+            border-left: 5px solid #f59e0b;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 14px 0;
+            font-size: 9.5pt;
+            page-break-inside: avoid;
+        }
+
+        .pdf-issues strong {
+            color: #92400e;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .pdf-footer {
+            font-size: 8pt;
+            color: #94a3b8;
+            margin-top: 20px;
+            padding-top: 12px;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .pdf-divider {
+            height: 1px;
+            background: #e2e8f0;
+            margin: 14px 0;
+        }
     </style>
 </head>
 <body>
-    <!-- Loading Overlay -->
     <div class="loading-overlay" id="loadingOverlay">
         <div class="loading-spinner"></div>
         <p>Menyimpan hasil tes...</p>
@@ -819,7 +1067,6 @@
                 </div>
             </div>
 
-            <!-- Screen 1: Data Pasien -->
             <div class="screen active" id="screen1">
                 <h2><i class="fas fa-user-circle"></i> Data Pasien</h2>
                 <p style="margin-bottom: 25px; color: #64748b;">Silakan isi data Anda untuk memulai petualangan pemeriksaan mata</p>
@@ -857,8 +1104,7 @@
                     </div>
                 </div>
             </div>
-                
-            <!-- Screen 2: Tes Ketajaman Penglihatan -->
+
             <div class="screen" id="screen2">
                 <div class="test-card">
                     <div class="test-icon floating"><i class="fas fa-eye"></i></div>
@@ -938,7 +1184,6 @@
                 </div>
             </div>
 
-            <!-- Screen 3: Tes Buta Warna -->
             <div class="screen" id="screen3">
                 <div class="test-card">
                     <div class="test-icon floating"><i class="fas fa-palette"></i></div>
@@ -960,7 +1205,6 @@
                     </div>
 
                     <div id="color-feedback" class="feedback-message"></div>
-
                     <input type="hidden" id="color_test" value="">
                 </div>
 
@@ -974,7 +1218,6 @@
                 </div>
             </div>
 
-            <!-- Screen 4: Tes Astigmatisme -->
             <div class="screen" id="screen4">
                 <div class="test-card">
                     <div class="test-icon floating"><i class="fas fa-crosshairs"></i></div>
@@ -1010,7 +1253,6 @@
                 </div>
             </div>
 
-            <!-- Screen 5: Tes Kontras -->
             <div class="screen" id="screen5">
                 <div class="test-card">
                     <div class="test-icon floating"><i class="fas fa-adjust"></i></div>
@@ -1045,7 +1287,6 @@
                 </div>
             </div>
 
-            <!-- Screen 6: Tes Penglihatan Malam -->
             <div class="screen" id="screen6">
                 <div class="test-card">
                     <div class="test-icon floating"><i class="fas fa-moon"></i></div>
@@ -1101,24 +1342,28 @@
                 </div>
             </div>
 
-            <!-- Screen 7: Hasil -->
             <div class="screen" id="screen7">
                 <h2><i class="fas fa-award"></i> Hasil Pemeriksaan</h2>
                 <div class="score-display" id="scoreDisplay"></div>
-                <div class="result-summary" id="resultSummary">
-                    <!-- Results will be displayed here -->
-                </div>
+                <div class="result-summary" id="resultSummary"></div>
                 <div class="button-container">
                     <div class="button-group left">
                         <a href="index.php" class="btn-keluar"><i class="fas fa-home"></i> Keluar</a>
                     </div>
                     <div class="button-group right">
+                        <button class="btn-pdf" id="downloadPdfBtn" onclick="downloadPDF()"><i class="fas fa-file-pdf"></i> Unduh PDF</button>
                         <button class="btn" onclick="location.reload()"><i class="fas fa-redo"></i> Tes Lagi</button>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+
+    <div id="pdfPrintContainer" aria-hidden="true"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
 
     <script>
         let currentScreen = 1;
@@ -1128,21 +1373,17 @@
         let score = 0;
         let maxScore = 5;
         let colorNames = {
-            merah: 'Merah',
-            hijau: 'Hijau',
-            biru: 'Biru',
-            kuning: 'Kuning',
-            ungu: 'Ungu',
-            oranye: 'Oranye',
-            coklat: 'Coklat',
-            pink: 'Pink',
-            cyan: 'Cyan',
-            magenta: 'Magenta'
+            merah: 'Merah', hijau: 'Hijau', biru: 'Biru', kuning: 'Kuning',
+            ungu: 'Ungu', oranye: 'Oranye', coklat: 'Coklat', pink: 'Pink',
+            cyan: 'Cyan', magenta: 'Magenta'
         };
 
-        // Initialize astigmatism chart
+        let lastRecommendation = { text: '', facts: null, fired: [] };
+        let lastData = {};
+
         function initAstigmatismChart() {
             const chart = document.getElementById('astigmatismChart');
+            if (chart.children.length) return;
             for (let i = 0; i < 12; i++) {
                 const line = document.createElement('div');
                 line.className = 'line';
@@ -1151,51 +1392,37 @@
             }
         }
 
-        // Generate random colors for color test
         function generateColorTest() {
-            // Reset selection
             selectedColor = '';
-            document.querySelectorAll('.color-box').forEach(box => {
-                box.classList.remove('selected');
-            });
+            document.querySelectorAll('.color-box').forEach(box => box.classList.remove('selected'));
             
             const feedback = document.getElementById('color-feedback');
             feedback.textContent = '';
             feedback.className = 'feedback-message';
             
-            // Get all color keys
             const colorKeys = Object.keys(colorNames);
-            
-            // Select a random color as the correct one
             const randomIndex = Math.floor(Math.random() * colorKeys.length);
             const correctColor = colorKeys[randomIndex];
             correctColorId = 'color' + (Math.floor(Math.random() * 4) + 1);
             
-            // Set reference color with animation
             const referenceColor = document.getElementById('referenceColor');
             const colorName = document.getElementById('colorName');
             
-            // Add animation class
             referenceColor.classList.add('animate');
-            setTimeout(() => {
-                referenceColor.classList.remove('animate');
-            }, 1500);
+            setTimeout(() => referenceColor.classList.remove('animate'), 1500);
             
             referenceColor.style.backgroundColor = getColorValue(correctColor);
             colorName.textContent = colorNames[correctColor];
             
-            // Set colors for all boxes
             const usedColors = [correctColor];
             
             for (let i = 1; i <= 4; i++) {
                 const box = document.getElementById('color' + i);
                 
                 if (i.toString() === correctColorId.slice(-1)) {
-                    // This is the correct color box
                     box.style.backgroundColor = getColorValue(correctColor);
                     box.setAttribute('data-color', correctColor);
                 } else {
-                    // Select a different random color
                     let randomColor;
                     do {
                         const randomIndex = Math.floor(Math.random() * colorKeys.length);
@@ -1207,7 +1434,6 @@
                     box.setAttribute('data-color', randomColor);
                 }
                 
-                // Add entrance animation
                 box.style.opacity = '0';
                 box.style.transform = 'scale(0.8)';
                 setTimeout(() => {
@@ -1217,19 +1443,11 @@
             }
         }
 
-        // Get color value from color name
         function getColorValue(colorName) {
             const colorMap = {
-                merah: '#dc1f1f',
-                hijau: '#08ad4a',
-                biru: '#5ca8e7',
-                kuning: '#FFD93D',
-                ungu: '#8a2be2',
-                oranye: '#ff7b00',
-                coklat: '#8B4513',
-                pink: '#ff69b4',
-                cyan: '#00FFFF',
-                magenta: '#FF00FF'
+                merah: '#dc1f1f', hijau: '#08ad4a', biru: '#5ca8e7', kuning: '#FFD93D',
+                ungu: '#8a2be2', oranye: '#ff7b00', coklat: '#8B4513', pink: '#ff69b4',
+                cyan: '#00FFFF', magenta: '#FF00FF'
             };
             return colorMap[colorName] || '#dc1f1f';
         }
@@ -1247,7 +1465,6 @@
                 return;
             }
 
-            // Add exit animation
             const currentScreenEl = document.getElementById('screen' + screen);
             currentScreenEl.style.opacity = '0';
             currentScreenEl.style.transform = 'translateY(-20px)';
@@ -1261,7 +1478,6 @@
                 window.scrollTo(0, 0);
 
                 if (currentScreen === 3) {
-                    // Generate new color test when entering screen 3
                     generateColorTest();
                 } else if (currentScreen === 4) {
                     initAstigmatismChart();
@@ -1270,7 +1486,6 @@
         }
 
         function prevScreen(screen) {
-            // Add exit animation
             const currentScreenEl = document.getElementById('screen' + screen);
             currentScreenEl.style.opacity = '0';
             currentScreenEl.style.transform = 'translateY(20px)';
@@ -1310,22 +1525,15 @@
         }
 
         function selectColor(element, colorId) {
-            document.querySelectorAll('.color-box').forEach(box => {
-                box.classList.remove('selected');
-            });
+            document.querySelectorAll('.color-box').forEach(box => box.classList.remove('selected'));
             element.classList.add('selected');
             selectedColor = element.getAttribute('data-color');
             document.getElementById('color_test').value = selectedColor;
-            
         }
 
         function selectContrast(element, value) {
-            document.querySelectorAll('.contrast-text').forEach(text => {
-                text.classList.remove('selected');
-            });
+            document.querySelectorAll('.contrast-text').forEach(text => text.classList.remove('selected'));
             element.classList.add('selected');
-            
-            // Find and check the radio button
             const radio = element.querySelector('input[type="radio"]');
             radio.checked = true;
         }
@@ -1353,7 +1561,6 @@
                 confetti.style.height = Math.random() * 15 + 10 + 'px';
                 container.appendChild(confetti);
                 
-                // Animate confetti
                 const animation = confetti.animate([
                     { top: '-10px', opacity: 1, transform: `rotate(0deg) scale(1)` },
                     { top: Math.random() * 100 + 50 + 'vh', opacity: 1, transform: `rotate(${Math.random() * 360}deg) scale(1)` },
@@ -1363,10 +1570,122 @@
                     easing: 'cubic-bezier(0.1, 0.8, 0.2, 1)'
                 });
                 
-                // Remove confetti after animation
-                animation.onfinish = () => {
-                    confetti.remove();
-                };
+                animation.onfinish = () => confetti.remove();
+            }
+        }
+
+        function forwardChain(facts, rules) {
+            let firedSomething = true;
+            const firedRules = [];
+            while (firedSomething) {
+                firedSomething = false;
+                for (const rule of rules) {
+                    if (!rule.fired && rule.condition(facts)) {
+                        rule.fired = true;
+                        firedSomething = true;
+                        firedRules.push(rule.name || 'unnamed rule');
+                        rule.conclude(facts);
+                    }
+                }
+            }
+            return firedRules;
+        }
+
+        function getRules() {
+            return [
+                {
+                    name: 'rule_poor_visus_right',
+                    condition: (f) => (typeof f.visus_kanan === 'number') && f.visus_kanan < 3,
+                    conclude: (f) => { f.poor_visus = true; if (!f.issues) f.issues = []; if (!f.issues.includes('ketajaman penglihatan')) f.issues.push('ketajaman penglihatan'); }
+                },
+                {
+                    name: 'rule_poor_visus_left',
+                    condition: (f) => (typeof f.visus_kiri === 'number') && f.visus_kiri < 3,
+                    conclude: (f) => { f.poor_visus = true; if (!f.issues) f.issues = []; if (!f.issues.includes('ketajaman penglihatan')) f.issues.push('ketajaman penglihatan'); }
+                },
+                {
+                    name: 'rule_color_deficit',
+                    condition: (f) => typeof f.color_test === 'string' && typeof f.correct_color === 'string' && f.color_test !== f.correct_color,
+                    conclude: (f) => { f.color_deficit = true; if (!f.issues) f.issues = []; if (!f.issues.includes('penglihatan warna')) f.issues.push('penglihatan warna'); }
+                },
+                {
+                    name: 'rule_astigmatism',
+                    condition: (f) => f.astigmatism === 'ya',
+                    conclude: (f) => { f.astigmatism_issue = true; if (!f.issues) f.issues = []; if (!f.issues.includes('astigmatisme')) f.issues.push('astigmatisme'); }
+                },
+                {
+                    name: 'rule_contrast_low',
+                    condition: (f) => f.contrast === 'rendah',
+                    conclude: (f) => { f.contrast_issue = true; if (!f.issues) f.issues = []; if (!f.issues.includes('sensitivitas kontras')) f.issues.push('sensitivitas kontras'); }
+                },
+                {
+                    name: 'rule_night_vision_problems',
+                    condition: (f) => f.night_vision && f.night_vision !== 'tidak',
+                    conclude: (f) => { f.night_issue = true; if (!f.issues) f.issues = []; if (!f.issues.includes('penglihatan malam')) f.issues.push('penglihatan malam'); }
+                },
+                {
+                    name: 'rule_halo_frequent',
+                    condition: (f) => f.halo === 'sering',
+                    conclude: (f) => { f.halo_issue = true; if (!f.issues) f.issues = []; if (!f.issues.includes('halo/penyebaran cahaya')) f.issues.push('halo/penyebaran cahaya'); }
+                },
+                {
+                    name: 'rule_recommend_referral',
+                    condition: (f) => Array.isArray(f.issues) && f.issues.length > 0,
+                    conclude: (f) => { f.needs_referral = true; f.recommendation = `Disarankan melakukan pemeriksaan lebih lanjut terkait: ${f.issues.join(', ')}.`; }
+                },
+                {
+                    name: 'rule_no_issues',
+                    condition: (f) => !Array.isArray(f.issues) || f.issues.length === 0,
+                    conclude: (f) => { f.needs_referral = false; f.recommendation = 'Penglihatan Anda tampak dalam kondisi baik berdasarkan skrining ini. Lakukan pemeriksaan rutin.'; }
+                }
+            ];
+        }
+
+        function collectFactsFromInputs(data) {
+            const facts = {};
+            facts.visus_kanan = typeof data.visus_kanan === 'number' ? data.visus_kanan : (parseInt(data.visus_kanan) || null);
+            facts.visus_kiri = typeof data.visus_kiri === 'number' ? data.visus_kiri : (parseInt(data.visus_kiri) || null);
+            facts.color_test = data.color_test || '';
+            facts.correct_color = (function(){
+                try {
+                    return document.getElementById(correctColorId)?.getAttribute('data-color') || '';
+                } catch (e) {
+                    return '';
+                }
+            })();
+            facts.astigmatism = data.astigmatism;
+            facts.contrast = data.contrast;
+            facts.night_vision = data.night_vision;
+            facts.halo = data.halo;
+            facts.age = parseInt(data.usia) || null;
+            facts.gender = data.gender || null;
+            facts.issues = [];
+            return facts;
+        }
+
+        function getRecommendation(data, colorCorrect) {
+            const facts = collectFactsFromInputs(data);
+            if (colorCorrect) facts.correct_color = facts.color_test;
+
+            const rules = getRules();
+            rules.forEach(r => r.fired = false);
+            const fired = forwardChain(facts, rules);
+
+            const explanationParts = [];
+            if (facts.poor_visus) explanationParts.push('Ketajaman penglihatan di salah satu mata di bawah ambang normal.');
+            if (facts.color_deficit) explanationParts.push('Kemungkinan defisit penglihatan warna terdeteksi.');
+            if (facts.astigmatism_issue) explanationParts.push('Indikasi astigmatisme ditemukan.');
+            if (facts.contrast_issue) explanationParts.push('Sensitivitas kontras rendah terdeteksi.');
+            if (facts.night_issue) explanationParts.push('Keluhan adaptasi gelap/visi malam ditemukan.');
+            if (facts.halo === 'sering') explanationParts.push('Sering melihat halo di sekitar lampu.');
+
+            let recommendationText = facts.recommendation || 'Hasil skrining tidak cukup untuk membuat rekomendasi yang jelas. Konsultasi lanjutan direkomendasikan bila ada keluhan.';
+
+            if (facts.needs_referral) {
+                const fullText = `${recommendationText} ${explanationParts.length ? 'Temuan: ' + explanationParts.join(' ') : ''}`;
+                return { text: fullText, facts: facts, fired: fired };
+            } else {
+                return { text: recommendationText, facts: facts, fired: fired };
             }
         }
 
@@ -1376,33 +1695,19 @@
                 return;
             }
 
-            // Disable submit button to prevent multiple submissions
+            score = 0;
             const submitButton = document.getElementById('submitButton');
             submitButton.disabled = true;
             submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
-
-            // Show loading overlay
             showLoading();
 
-            // Calculate additional points
             const visusKanan = parseInt(document.querySelector('input[name="visus_kanan"]:checked').value);
             const visusKiri = parseInt(document.querySelector('input[name="visus_kiri"]:checked').value);
             
-            if (visusKanan >= 4 && visusKiri >= 4) {
-                score++;
-            }
-            
-            if (document.querySelector('input[name="astigmatism"]:checked').value === 'tidak') {
-                score++;
-            }
-            
-            if (document.querySelector('input[name="contrast"]:checked').value === 'tinggi') {
-                score++;
-            }
-            
-            if (document.querySelector('input[name="night_vision"]:checked').value === 'tidak') {
-                score++;
-            }
+            if (visusKanan >= 4 && visusKiri >= 4) score++;
+            if (document.querySelector('input[name="astigmatism"]:checked').value === 'tidak') score++;
+            if (document.querySelector('input[name="contrast"]:checked').value === 'tinggi') score++;
+            if (document.querySelector('input[name="night_vision"]:checked').value === 'tidak') score++;
 
             const data = {
                 nama: document.getElementById('nama').value,
@@ -1421,51 +1726,30 @@
                 test_date: new Date().toISOString()
             };
 
-            // Send data to server
+            lastData = data;
+
             fetch('save_test.php', {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(data)
             })
             .then(response => {
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
+                if (!response.ok) throw new Error('Network response was not ok');
                 return response.json();
             })
             .then(result => {
                 if (result.success) {
-                    // Add server data to display
                     data.saved_id = result.data?.id || 'N/A';
                     data.saved_at = result.data?.created_at || new Date().toLocaleString();
-                    
-                    displayResults(data);
-                    document.getElementById('screen6').classList.remove('active');
-                    currentScreen = 7;
-                    document.getElementById('screen7').classList.add('active');
-                    updateProgress();
-                    window.scrollTo(0, 0);
-                    
-                    // Create confetti for good scores
-                    if (score >= 4) {
-                        createConfetti();
-                    }
+                    finalizeResults(data);
                 } else {
                     throw new Error(result.message || 'Unknown error occurred');
                 }
             })
             .catch(error => {
                 console.error('Error:', error);
-                alert('Terjadi kesalahan saat menyimpan data: ' + error.message);
-                // Fallback - show results even if save fails
-                displayResults(data);
-                document.getElementById('screen6').classList.remove('active');
-                currentScreen = 7;
-                document.getElementById('screen7').classList.add('active');
-                updateProgress();
-                window.scrollTo(0, 0);
+                alert('Terjadi kesalahan saat menyimpan data: ' + error.message + '. Hasil akan ditampilkan secara lokal.');
+                finalizeResults(data);
             })
             .finally(() => {
                 hideLoading();
@@ -1474,27 +1758,107 @@
             });
         }
 
+        function finalizeResults(data) {
+            displayResults(data);
+            document.getElementById('screen6').classList.remove('active');
+            currentScreen = 7;
+            document.getElementById('screen7').classList.add('active');
+            updateProgress();
+            window.scrollTo(0, 0);
+            if (score >= 4) createConfetti();
+        }
+
         function displayResults(data) {
             const resultDiv = document.getElementById('resultSummary');
             const scoreDisplay = document.getElementById('scoreDisplay');
             
-            // Calculate vision score
             const visionScore = (data.visus_kanan + data.visus_kiri) / 2;
             let visionStatus = '';
-            if (visionScore >= 4) {
-                visionStatus = 'Baik';
-            } else if (visionScore >= 2) {
-                visionStatus = 'Cukup';
+            if (visionScore >= 4) { visionStatus = 'Baik'; }
+            else if (visionScore >= 2) { visionStatus = 'Cukup'; }
+            else { visionStatus = 'Perlu pemeriksaan lebih lanjut'; }
+            
+            const colorCorrect = selectedColor && document.getElementById(correctColorId) && selectedColor === document.getElementById(correctColorId).getAttribute('data-color');
+            const recObj = getRecommendation(data, colorCorrect);
+            lastRecommendation = recObj;
+
+            const ruleDescriptions = {
+                'rule_poor_visus_right': 'Ketajaman penglihatan mata kanan di bawah ambang normal.',
+                'rule_poor_visus_left': 'Ketajaman penglihatan mata kiri di bawah ambang normal.',
+                'rule_color_deficit': 'Perbedaan antara warna yang dipilih dan warna referensi (indikasi defisit warna).',
+                'rule_astigmatism': 'Pengguna melaporkan adanya garis yang tampak kabur/lebih gelap (indikasi astigmatisme).',
+                'rule_contrast_low': 'Pilihan sensitivitas kontras rendah.',
+                'rule_night_vision_problems': 'Keluhan kesulitan melihat dalam kondisi gelap.',
+                'rule_halo_frequent': 'Sering melihat halo di sekitar sumber cahaya.',
+                'rule_recommend_referral': 'Terdeteksi masalah sehingga direkomendasikan pemeriksaan lanjutan.',
+                'rule_no_issues': 'Tidak terdeteksi masalah berdasarkan skrining ini.'
+            };
+
+            let analysisHtml = `
+                <div class="result-item" style="flex-direction:column; align-items:flex-start;">
+                    <div style="width:100%">
+                        <strong><i class="fas fa-brain"></i> Analisis Engine (Forward-Chaining)</strong>
+                        <p style="margin:8px 0 12px 0; color:#475569; font-size:0.95em;">Ringkasan logika yang digunakan aplikasi untuk menyimpulkan rekomendasi.</p>
+
+                        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:10px;">
+                            <div style="background:#eef2ff; padding:10px; border-radius:8px; flex:1; min-width:140px;">
+                                <div style="font-size:12px; color:#475569;">Kesimpulan</div>
+                                <div style="font-weight:700; margin-top:6px; color:#0f172a;">${recObj.facts && recObj.facts.needs_referral ? 'Perlu pemeriksaan lanjutan' : 'Tidak perlu pemeriksaan lanjutan'}</div>
+                            </div>
+                            <div style="background:#ecfdf5; padding:10px; border-radius:8px; flex:1; min-width:140px;">
+                                <div style="font-size:12px; color:#475569;">Jumlah Temuan</div>
+                                <div style="font-weight:700; margin-top:6px; color:#0f172a;">${recObj.facts && Array.isArray(recObj.facts.issues) ? recObj.facts.issues.length : 0}</div>
+                            </div>
+                            <div style="background:#fff7ed; padding:10px; border-radius:8px; flex:1; min-width:140px;">
+                                <div style="font-size:12px; color:#475569;">Skor</div>
+                                <div style="font-weight:700; margin-top:6px; color:${score >= 4 ? '#10b981' : score >=3 ? '#f59e0b' : '#ef4444'}">${data.score}/${data.max_score}</div>
+                            </div>
+                        </div>
+
+                        <details style="background:#ffffff; border-left:4px solid #e2e8f0; padding:12px; border-radius:8px;"> 
+                            <summary style="font-weight:700; cursor:pointer;">Rincian Analisis (klik untuk buka)</summary>
+                            <div style="margin-top:12px;">
+                                <h5 style="margin:6px 0; font-size:14px; color:#0f172a;">Fakta yang digunakan:</h5>
+                                <div style="font-size:13px; color:#334155; line-height:1.6;">
+                                    <strong>Ketajaman:</strong> Mata Kanan = Baris ${data.visus_kanan}, Mata Kiri = Baris ${data.visus_kiri} <br>
+                                    <strong>Warna terpilih:</strong> ${colorNames[data.color_test] || data.color_test || '-'} (${colorCorrect ? 'Sesuai' : 'Tidak sesuai'})<br>
+                                    <strong>Astigmatisme:</strong> ${data.astigmatism}<br>
+                                    <strong>Kontras:</strong> ${data.contrast}<br>
+                                    <strong>Penglihatan malam:</strong> ${data.night_vision}<br>
+                                    <strong>Halo:</strong> ${data.halo}
+                                </div>
+
+                                <h5 style="margin:12px 0 6px 0; font-size:14px; color:#0f172a;">Aturan yang dijalankan:</h5>
+                                <ul style="margin:0 0 8px 18px; font-size:13px; color:#334155;">
+            `;
+
+            if (recObj.fired && recObj.fired.length) {
+                recObj.fired.forEach(rn => {
+                    const desc = ruleDescriptions[rn] || rn;
+                    analysisHtml += `<li style="margin-bottom:6px;"><strong>${desc}</strong></li>`;
+                });
             } else {
-                visionStatus = 'Perlu pemeriksaan lebih lanjut';
+                analysisHtml += `<li style="color:#64748b;">Tidak ada aturan yang dijalankan.</li>`;
             }
-            
-            // Check if color test was correct
-            const colorCorrect = selectedColor === document.getElementById(correctColorId).getAttribute('data-color');
-            
-            // // Display score
-            // scoreDisplay.innerHTML = `Skor Anda: <span style="color: ${score >= 4 ? '#10b981' : score >= 3 ? '#f59e0b' : '#ef4444'}">${data.score}/${data.max_score}</span>`;
-            
+
+            analysisHtml += `
+                                </ul>
+
+                                <h5 style="margin:8px 0 6px 0; font-size:14px; color:#0f172a;">Temuan terperinci:</h5>
+                                <div style="font-size:13px; color:#334155;">
+                                    ${recObj.facts && recObj.facts.issues && recObj.facts.issues.length ? '<ul style="margin:0 0 8px 18px;">' + recObj.facts.issues.map(i => `<li>${i}</li>`).join('') + '</ul>' : '<div style="color:#64748b;">Tidak ada temuan.</div>'}
+                                </div>
+
+                                <h5 style="margin:8px 0 6px 0; font-size:14px; color:#0f172a;">Rekomendasi singkat:</h5>
+                                <div style="background:#eef2ff; padding:10px; border-radius:6px; color:#0f172a; font-weight:600;">${recObj.text}</div>
+
+                                <p style="margin-top:10px; font-size:12px; color:#64748b;">Catatan: Ini adalah ringkasan berbasis aturan heuristik (sistem skrining). Untuk diagnosis final, konsultasikan ke dokter spesialis mata.</p>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            `;
+
             let html = `
                 <h3>Hai ${data.nama}!</h3>
                 <p style="margin-bottom: 20px;">Berikut hasil pemeriksaan mata Anda:</p>
@@ -1539,7 +1903,6 @@
                     <span style="font-weight: bold; color: ${data.night_vision === 'tidak' ? '#10b981' : data.night_vision === 'sedikit' ? '#f59e0b' : '#ef4444'}">${data.night_vision === 'tidak' ? '✅ Normal' : '⚠️ Ada keluhan'}</span>
                 </div>`;
 
-            // Add server info if available
             if (data.saved_id) {
                 html += `
                 <div class="result-item">
@@ -1551,48 +1914,283 @@
                 </div>`;
             }
 
+            html += analysisHtml;
             html += `
-                <div style="margin-top: 30px; padding: 20px; background: #e0f2fe; border-radius: 14px; border-left: 5px solid var(--accent);">
-                    <h4 style="color: var(--primary-dark); margin-bottom: 10px;"><i class="fas fa-clipboard-list"></i> Rekomendasi</h4>
-                    <p style="margin-bottom: 10px;">Berdasarkan hasil tes, ${getRecommendation(data, colorCorrect)}</p>
-                    <p><strong><i class="fas fa-exclamation-triangle"></i> Catatan Penting:</strong> Ini adalah tes skrining awal. Untuk diagnosis yang akurat, silakan konsultasi dengan dokter mata profesional.</p>
+                <div style="margin-top: 20px; padding: 16px; background: #f1f5f9; border-radius: 12px;">
+                    <strong style="display:block; margin-bottom:8px;"><i class="fas fa-clipboard-list"></i> Rekomendasi Akhir</strong>
+                    <div style="font-size:14px; color:#0f172a;">${recObj.text}</div>
                 </div>
             `;
-            
+
             resultDiv.innerHTML = html;
         }
 
-        function getRecommendation(data, colorCorrect) {
-            let issues = [];
-            
-            if (parseInt(data.visus_kanan) < 3 || parseInt(data.visus_kiri) < 3) {
-                issues.push("ketajaman penglihatan");
-            }
-            
-            if (!colorCorrect) {
-                issues.push("penglihatan warna");
-            }
-            
-            if (data.astigmatism === 'ya') {
-                issues.push("astigmatisme");
-            }
-            
-            if (data.contrast === 'rendah') {
-                issues.push("sensitivitas kontras");
-            }
-            
-            if (data.night_vision !== 'tidak') {
-                issues.push("penglihatan malam");
-            }
-            
-            if (issues.length === 0) {
-                return "penglihatan Anda tampak dalam kondisi baik. Tetap jaga kesehatan mata dengan pemeriksaan rutin.";
-            } else {
-                return `disarankan untuk melakukan pemeriksaan lebih lanjut terkait ${issues.join(", ")}.`;
+
+        async function downloadPDF() {
+            try {
+                const pdfContainer = document.getElementById('pdfPrintContainer');
+                const data = lastData;
+                const recObj = lastRecommendation;
+
+                const name = data.nama || '-';
+                const email = data.email || '-';
+                const usia = data.usia || '-';
+                const gender = data.gender === 'L' ? 'Laki-laki' : data.gender === 'P' ? 'Perempuan' : '-';
+                
+                const visionScore = (data.visus_kanan + data.visus_kiri) / 2;
+                let visionStatus = '';
+                if (visionScore >= 4) { visionStatus = 'Baik'; }
+                else if (visionScore >= 2) { visionStatus = 'Cukup'; }
+                else { visionStatus = 'Perlu pemeriksaan'; }
+
+                const colorCorrect = selectedColor && document.getElementById(correctColorId) && 
+                                    selectedColor === document.getElementById(correctColorId).getAttribute('data-color');
+
+                pdfContainer.innerHTML = '';
+
+                const header = document.createElement('div');
+                header.className = 'pdf-header';
+                header.innerHTML = `
+                    <div class="pdf-title">Laporan Pemeriksaan Mata</div>
+                    <div class="pdf-sub">Hasil Skrining Awal — Bukan Pengganti Diagnosis Medis</div>
+                `;
+                pdfContainer.appendChild(header);
+
+                const infoSec = document.createElement('div');
+                infoSec.className = 'pdf-section';
+                infoSec.innerHTML = `
+                    <h4>Informasi Pasien</h4>
+                    <table class="pdf-info-table">
+                        <tr><td>Nama Lengkap</td><td>${escapeHtml(name)}</td></tr>
+                        <tr><td>Email</td><td>${escapeHtml(email)}</td></tr>
+                        <tr><td>Usia</td><td>${escapeHtml(usia)} tahun</td></tr>
+                        <tr><td>Jenis Kelamin</td><td>${escapeHtml(gender)}</td></tr>
+                        <tr><td>Tanggal Pemeriksaan</td><td>${new Date().toLocaleDateString('id-ID', {
+                            year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit'
+                        })}</td></tr>
+                    </table>
+                `;
+                pdfContainer.appendChild(infoSec);
+
+                const resultSec = document.createElement('div');
+                resultSec.className = 'pdf-section';
+                resultSec.innerHTML = `<h4>Ringkasan Hasil Pemeriksaan</h4>`;
+                
+                const resultsTable = document.createElement('table');
+                resultsTable.className = 'pdf-results-table';
+                resultsTable.innerHTML = `
+                    <thead>
+                        <tr>
+                            <th style="width: 50%;">Jenis Pemeriksaan</th>
+                            <th style="width: 30%;">Detail</th>
+                            <th style="width: 20%;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="result-name">Ketajaman Penglihatan</td>
+                            <td><span class="result-detail">Mata Kanan: Baris ${data.visus_kanan}<br>Mata Kiri: Baris ${data.visus_kiri}</span></td>
+                            <td><span class="result-status ${visionScore >= 4 ? 'status-baik' : visionScore >= 2 ? 'status-cukup' : 'status-perlu'}">${visionStatus}</span></td>
+                        </tr>
+                        <tr>
+                            <td class="result-name">Tes Penglihatan Warna</td>
+                            <td><span class="result-detail">Warna: ${colorNames[data.color_test] || data.color_test}</span></td>
+                            <td><span class="result-status ${colorCorrect ? 'status-baik' : 'status-perlu'}">${colorCorrect ? 'Normal' : 'Perlu Cek'}</span></td>
+                        </tr>
+                        <tr>
+                            <td class="result-name">Tes Astigmatisme</td>
+                            <td><span class="result-detail">${data.astigmatism === 'tidak' ? 'Tidak ada indikasi' : 'Ada indikasi astigmatisme'}</span></td>
+                            <td><span class="result-status ${data.astigmatism === 'tidak' ? 'status-baik' : 'status-perlu'}">${data.astigmatism === 'tidak' ? 'Normal' : 'Perlu Cek'}</span></td>
+                        </tr>
+                        <tr>
+                            <td class="result-name">Sensitivitas Kontras</td>
+                            <td><span class="result-detail">Level: ${data.contrast.charAt(0).toUpperCase() + data.contrast.slice(1)}</span></td>
+                            <td><span class="result-status ${data.contrast === 'tinggi' ? 'status-baik' : data.contrast === 'sedang' ? 'status-cukup' : 'status-perlu'}">${data.contrast === 'tinggi' ? 'Baik' : data.contrast === 'sedang' ? 'Cukup' : 'Perlu Cek'}</span></td>
+                        </tr>
+                        <tr>
+                            <td class="result-name">Penglihatan Malam / Adaptasi Gelap</td>
+                            <td><span class="result-detail">${data.night_vision === 'tidak' ? 'Tidak ada keluhan' : data.night_vision === 'sedikit' ? 'Sedikit kesulitan' : 'Sering kesulitan'}</span></td>
+                            <td><span class="result-status ${data.night_vision === 'tidak' ? 'status-baik' : 'status-cukup'}">${data.night_vision === 'tidak' ? 'Normal' : 'Ada Keluhan'}</span></td>
+                        </tr>
+                    </tbody>
+                `;
+                resultSec.appendChild(resultsTable);
+                pdfContainer.appendChild(resultSec);
+
+                const analysisSec = document.createElement('div');
+                analysisSec.className = 'pdf-section';
+                analysisSec.innerHTML = `<h4>Analisis Sistem (Forward-Chaining)</h4>`;
+                
+                const analysisBox = document.createElement('div');
+                analysisBox.className = 'pdf-analysis-box';
+
+                let issuesText = recObj.facts && recObj.facts.issues && recObj.facts.issues.length 
+                                ? recObj.facts.issues.join(', ') 
+                                : 'Tidak ada temuan signifikan';
+
+                analysisBox.innerHTML = `
+                    <h5>Kesimpulan Sistem:</h5>
+                    <p style="font-weight: 600; color: #1e40af;">
+                        ${recObj.facts && recObj.facts.needs_referral 
+                          ? '⚠️ Disarankan pemeriksaan lanjutan ke dokter spesialis mata' 
+                          : '✓ Tidak terdeteksi masalah signifikan'}
+                    </p>
+                    
+                    <div class="pdf-divider"></div>
+                    
+                    <h5>Skor Pemeriksaan:</h5>
+                    <div class="pdf-score-box">${data.score} dari ${data.max_score} parameter optimal</div>
+                    
+                    <div class="pdf-divider"></div>
+                    
+                    <h5>Temuan Klinis:</h5>
+                    <p>${issuesText}</p>
+                    
+                    ${recObj.fired && recObj.fired.length ? `
+                        <div class="pdf-divider"></div>
+                        <h5>Aturan yang Dieksekusi (${recObj.fired.length}):</h5>
+                        <ul>
+                            ${recObj.fired.map(r => `<li>${r}</li>`).join('')}
+                        </ul>
+                    ` : ''}
+                `;
+
+                analysisSec.appendChild(analysisBox);
+                pdfContainer.appendChild(analysisSec);
+
+                const recDiv = document.createElement('div');
+                recDiv.className = 'pdf-recommendation';
+                recDiv.innerHTML = `<strong>REKOMENDASI:</strong><br>${escapeHtml(recObj.text)}`;
+                pdfContainer.appendChild(recDiv);
+
+                if (recObj.facts && recObj.facts.issues && recObj.facts.issues.length > 0) {
+                    const issuesDiv = document.createElement('div');
+                    issuesDiv.className = 'pdf-issues';
+                    issuesDiv.innerHTML = `
+                        <strong>⚠️ Perhatian Penting:</strong>
+                        Terdeteksi ${recObj.facts.issues.length} potensi masalah pada pemeriksaan ini. 
+                        Hasil skrining ini bersifat indikatif dan bukan diagnosis medis. 
+                        Sangat disarankan untuk berkonsultasi dengan dokter spesialis mata 
+                        untuk pemeriksaan menyeluruh dan diagnosis yang akurat.
+                    `;
+                    pdfContainer.appendChild(issuesDiv);
+                }
+
+                const footer = document.createElement('div');
+                footer.className = 'pdf-footer';
+                footer.innerHTML = `
+                    <strong>Disclaimer:</strong> Dokumen ini dihasilkan oleh sistem skrining mata online otomatis. 
+                    Hasil ini merupakan indikasi awal dan BUKAN merupakan diagnosis medis resmi. 
+                    Untuk evaluasi lengkap, diagnosis, dan penanganan medis yang tepat, 
+                    harap berkonsultasi langsung dengan dokter spesialis mata yang berkualifikasi.
+                    <br><br>
+                    <em>Dicetak pada: ${new Date().toLocaleString('id-ID')}</em>
+                `;
+                pdfContainer.appendChild(footer);
+
+                pdfContainer.style.display = 'block';
+                pdfContainer.style.position = 'fixed';
+                pdfContainer.style.left = '-5000px';
+                pdfContainer.style.top = '0';
+                pdfContainer.style.zIndex = '-1000';
+
+                await new Promise(resolve => setTimeout(resolve, 150));
+
+                const canvas = await html2canvas(pdfContainer, { 
+                    scale: 2,
+                    useCORS: true, 
+                    backgroundColor: '#ffffff',
+                    logging: false,
+                    windowWidth: 794,
+                    windowHeight: 1123
+                });
+
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF({ 
+                    unit: 'mm', 
+                    format: 'a4', 
+                    orientation: 'portrait',
+                    compress: true 
+                });
+
+                const imgData = canvas.toDataURL('image/jpeg', 0.92);
+                
+                const pageWidth = 210;
+                const pageHeight = 297;
+                
+                const pxToMm = (px) => px * 25.4 / (96 * 2);
+                
+                const imgWidthMm = pxToMm(canvas.width);
+                const imgHeightMm = pxToMm(canvas.height);
+
+                if (imgHeightMm <= pageHeight) {
+                    const x = (pageWidth - imgWidthMm) / 2;
+                    pdf.addImage(imgData, 'JPEG', Math.max(x, 0), 0, imgWidthMm, imgHeightMm);
+                } else {
+                    const ratio = pageWidth / imgWidthMm;
+                    const scaledWidth = pageWidth;
+                    const scaledHeight = imgHeightMm * ratio;
+                    
+                    let yOffset = 0;
+                    let pageNum = 0;
+                    
+                    while (yOffset < scaledHeight) {
+                        if (pageNum > 0) {
+                            pdf.addPage();
+                        }
+                        
+                        const srcY = (yOffset / ratio) * (96 * 2) / 25.4;
+                        const srcHeight = (pageHeight / ratio) * (96 * 2) / 25.4;
+                        
+                        const pageCanvas = document.createElement('canvas');
+                        pageCanvas.width = canvas.width;
+                        pageCanvas.height = Math.min(srcHeight, canvas.height - srcY);
+                        
+                        const ctx = pageCanvas.getContext('2d');
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
+                        ctx.drawImage(
+                            canvas, 
+                            0, srcY, canvas.width, pageCanvas.height,
+                            0, 0, pageCanvas.width, pageCanvas.height
+                        );
+                        
+                        const pageImgData = pageCanvas.toDataURL('image/jpeg', 0.92);
+                        const pageImgHeight = Math.min(pageHeight, scaledHeight - yOffset);
+                        
+                        pdf.addImage(pageImgData, 'JPEG', 0, 0, scaledWidth, pageImgHeight);
+                        
+                        yOffset += pageHeight;
+                        pageNum++;
+                        
+                        if (pageNum > 10) break;
+                    }
+                }
+
+                const timestamp = new Date().toISOString().slice(0, 10);
+                const safeName = name.replace(/[^a-zA-Z0-9]/g, '_').substring(0, 30);
+                const fileName = `Laporan_Mata_${safeName}_${timestamp}.pdf`;
+                
+                pdf.save(fileName);
+
+                pdfContainer.style.display = 'none';
+                pdfContainer.innerHTML = '';
+
+                console.log('PDF generated successfully:', fileName);
+
+            } catch (err) {
+                console.error('PDF generation error:', err);
+                alert('Gagal membuat PDF: ' + err.message + '\n\nSilakan coba lagi atau hubungi administrator.');
             }
         }
 
-        // Initialize
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
         updateProgress();
     </script>
 </body>

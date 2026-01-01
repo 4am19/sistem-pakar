@@ -137,6 +137,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['jadwal_form'])) {
             }
         }
 
+        @keyframes slideInFromRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInFromBottom {
+            from {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
         /* Animation Classes */
         .animate-on-scroll {
             opacity: 0;
@@ -494,20 +525,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['jadwal_form'])) {
             }
         }
 
-        @media (max-width: 768px) {
-            .hero-content {
-                padding: 20px;
-            }
-
-            .hero-image {
-                display: none;
-            }
-
-            .nav-links {
-                display: none;
-            }
-        }
-        
         /* Custom dropdown styling */
         .custom-select {
             position: relative;
@@ -527,7 +544,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['jadwal_form'])) {
             border-radius: 10px;
             box-shadow: 0 6px 18px rgba(59,130,246,0.08);
             cursor: pointer;
-            font-weight: 600;
+            font-weight: 400;
             color: #0f172a;
             transition: transform .12s ease, box-shadow .12s ease;
         }
@@ -614,6 +631,240 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['jadwal_form'])) {
         /* ensure accessibility focus */
         .custom-select-button:focus, .custom-select-item:focus { outline: 3px solid rgba(59,130,246,0.14); outline-offset: 2px; }
 
+        /* MOBILE MENU STYLES - MODERN WHITE FROSTED GLASS */
+        #mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: auto;
+            max-height: 85vh;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-100%);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            margin-top: -1px;
+        }
+
+        #mobile-menu.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .mobile-menu-content {
+            width: 100%;
+            padding: 24px 20px 32px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mobile-menu-header {
+            padding: 0 0 20px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .mobile-menu-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .mobile-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .mobile-logo-icon img {
+            width: 24px;
+            height: 24px;
+            filter: brightness(0) invert(1);
+        }
+
+        .mobile-logo-text {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1f2937;
+            letter-spacing: -0.5px;
+        }
+
+        .menu-close-btn {
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b5563;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .menu-close-btn:hover {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+            transform: rotate(90deg);
+            border-color: rgba(59, 130, 246, 0.2);
+        }
+
+        .mobile-nav-items {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .mobile-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 20px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 16px;
+            color: #374151;
+            font-size: 1rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mobile-nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.08), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .mobile-nav-link:hover::before {
+            left: 100%;
+        }
+
+        .mobile-nav-link:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateX(8px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            border-color: rgba(59, 130, 246, 0.2);
+            color: #3b82f6;
+        }
+
+        .mobile-nav-link i {
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+            color: #6b7280;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-nav-link:hover i {
+            color: #3b82f6;
+            transform: scale(1.1);
+        }
+
+        .mobile-nav-link.active {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(139, 92, 246, 0.08));
+            color: #3b82f6;
+            border-color: rgba(59, 130, 246, 0.2);
+            font-weight: 600;
+        }
+
+        .mobile-nav-link.active i {
+            color: #3b82f6;
+        }
+
+        .mobile-menu-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.1), transparent);
+            margin: 20px 0;
+        }
+
+        .mobile-menu-footer {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .mobile-footer-text {
+            color: #6b7280;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .mobile-footer-text strong {
+            color: #374151;
+            font-weight: 600;
+        }
+
+        /* Menu overlay */
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(2px);
+            z-index: 9998;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Prevent body scroll when mobile menu is open */
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        /* Mobile menu background pattern */
+        .mobile-menu-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 90% 10%, rgba(59, 130, 246, 0.03) 2px, transparent 2px),
+                radial-gradient(circle at 10% 90%, rgba(139, 92, 246, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
         /* Responsive adjustments */
         @media (max-width: 768px) {
             .faq-question {
@@ -637,6 +888,54 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['jadwal_form'])) {
             .icon-container {
                 width: 40px;
                 height: 40px;
+            }
+
+            .hero-content {
+                padding: 20px;
+            }
+
+            .hero-image {
+                display: none;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            /* Mobile menu specific */
+            #mobile-menu {
+                max-height: 80vh;
+            }
+
+            .mobile-menu-content {
+                padding: 20px 16px 28px;
+            }
+
+            .mobile-nav-link {
+                padding: 16px 18px;
+                font-size: 0.95rem;
+                border-radius: 14px;
+            }
+
+            .mobile-logo-icon {
+                width: 36px;
+                height: 36px;
+                border-radius: 10px;
+            }
+
+            .mobile-logo-icon img {
+                width: 20px;
+                height: 20px;
+            }
+
+            .mobile-logo-text {
+                font-size: 1.1rem;
+            }
+
+            .menu-close-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 1.1rem;
             }
         }
         
@@ -664,6 +963,118 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['jadwal_form'])) {
                 width: 36px;
                 height: 36px;
             }
+
+            #mobile-menu {
+                max-height: 75vh;
+                border-bottom-left-radius: 20px;
+                border-bottom-right-radius: 20px;
+            }
+
+            .mobile-menu-content {
+                padding: 18px 14px 24px;
+            }
+
+            .mobile-nav-link {
+                padding: 14px 16px;
+                font-size: 0.9rem;
+                border-radius: 12px;
+                gap: 14px;
+            }
+
+            .mobile-nav-link i {
+                font-size: 1.1rem;
+                width: 22px;
+            }
+
+            .mobile-logo-icon {
+                width: 32px;
+                height: 32px;
+                border-radius: 8px;
+            }
+
+            .mobile-logo-icon img {
+                width: 18px;
+                height: 18px;
+            }
+
+            .mobile-logo-text {
+                font-size: 1rem;
+            }
+
+            .menu-close-btn {
+                width: 32px;
+                height: 32px;
+                font-size: 1rem;
+                border-radius: 8px;
+            }
+
+            .mobile-footer-text {
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-height: 600px) {
+            #mobile-menu {
+                max-height: 70vh;
+            }
+            
+            .mobile-nav-link {
+                padding: 12px 16px;
+            }
+            
+            .mobile-menu-content {
+                padding-bottom: 20px;
+            }
+        }
+
+        /* Hamburger menu icon animation */
+        .hamburger-menu {
+            width: 28px;
+            height: 22px;
+            position: relative;
+            transform: rotate(0deg);
+            transition: .5s ease-in-out;
+            cursor: pointer;
+        }
+
+        .hamburger-menu span {
+            display: block;
+            position: absolute;
+            height: 3px;
+            width: 100%;
+            background: #4b5563;
+            border-radius: 3px;
+            opacity: 1;
+            left: 0;
+            transform: rotate(0deg);
+            transition: .25s ease-in-out;
+        }
+
+        .hamburger-menu span:nth-child(1) {
+            top: 0px;
+        }
+
+        .hamburger-menu span:nth-child(2) {
+            top: 9px;
+        }
+
+        .hamburger-menu span:nth-child(3) {
+            top: 18px;
+        }
+
+        .hamburger-menu.active span:nth-child(1) {
+            top: 9px;
+            transform: rotate(135deg);
+        }
+
+        .hamburger-menu.active span:nth-child(2) {
+            opacity: 0;
+            left: -60px;
+        }
+
+        .hamburger-menu.active span:nth-child(3) {
+            top: 9px;
+            transform: rotate(-135deg);
         }
     </style>
 </head>
@@ -674,44 +1085,96 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['jadwal_form'])) {
     <!-- Particle Background -->
     <div class="particles" id="particles"></div>
 
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobile-menu-overlay"></div>
+
     <!-- Header/Navbar -->
     <header class="sticky top-0 z-50 bg-white shadow-sm navbar">
         <nav class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
             <!-- Logo -->
-            <a href="#">
+            <a href="#" class="flex items-center space-x-2">
                 <div class="flex items-center space-x-2">
-                    <img src="assets/logo.png" alt="logo">
+                    <img src="assets/logo.png" alt="logo" class="h-12 w-auto">
                 </div>
-            </a> 
+            </a>
 
-            <!-- Nav Links -->
+            <!-- Desktop Nav Links -->
             <div class="hidden md:flex items-center space-x-9">
-                <a href="#" class="nav-link text-gray-700 font-medium">Beranda</a>
-                <a href="#informasi" class="nav-link text-gray-700 font-medium">Informasi</a>
-                <a href="#tes" class="nav-link text-gray-700 font-medium">Tes</a>
-                <a href="#jadwal" class="nav-link text-gray-700 font-medium">Jadwal</a>
-                <!-- <a href="admin/dashboard.php" class="nav-link text-gray-700 font-medium">Admin</a> -->
+                <a href="#" class="nav-link text-gray-700 font-medium hover:text-blue-600 transition duration-300">Beranda</a>
+                <a href="#informasi" class="nav-link text-gray-700 font-medium hover:text-blue-600 transition duration-300">Informasi</a>
+                <a href="#tes" class="nav-link text-gray-700 font-medium hover:text-blue-600 transition duration-300">Tes</a>
+                <a href="#jadwal" class="nav-link text-gray-700 font-medium hover:text-blue-600 transition duration-300">Jadwal</a>
             </div>
 
-            <!-- Auth Buttons -->
-            <!-- <div class="flex items-center space-x-3">
-                <a href="login.php" class="hidden sm:px-6 sm:py-2 sm:text-gray-700 sm:font-medium sm:inline-block hover:text-blue-600 transition">
-                    Login</a> -->
-                <!-- <button 
-                </button> -->
-                <!-- <a href="register.php" class="px-6 py-2 bg-gradient-to-r from-indigo-300 to-blue-300 text-white font-medium rounded-full hover:shadow-lg transition">
-                    Daftar
-                </a>
-            </div> -->
-
-            <!-- Mobile Menu Button -->
-            <button class="md:hidden p-2" onclick="toggleMobileMenu()">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
+            <!-- Mobile Menu Button with Animated Hamburger -->
+            <button class="md:hidden p-2 text-gray-700 hover:text-blue-600 transition duration-300" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+                <div class="hamburger-menu" id="hamburger-menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
             </button>
         </nav>
     </header>
+
+    <!-- Mobile Menu - Modern White Frosted Glass -->
+    <div id="mobile-menu">
+        <!-- Background Pattern -->
+        <div class="mobile-menu-pattern"></div>
+        
+        <!-- Menu Content -->
+        <div class="mobile-menu-content">
+            <!-- Header with Logo and Close Button -->
+            <div class="mobile-menu-header">
+                <a href="#" class="flex items-center space-x-2">
+                <div class="flex items-center space-x-2">
+                    <img src="assets/logo.png" alt="logo" class="h-8 w-auto">
+                </div>
+            </a>
+                
+                <div class="menu-close-btn" onclick="toggleMobileMenu()">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            
+            <!-- Navigation Items -->
+            <div class="mobile-nav-items">
+                <a href="#" class="mobile-nav-link" onclick="handleMobileNavClick(this)">
+                    <i class="fas fa-home"></i>
+                    <span>Beranda</span>
+                </a>
+                
+                <a href="#informasi" class="mobile-nav-link" onclick="handleMobileNavClick(this)">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Informasi</span>
+                </a>
+                
+                <a href="#tes" class="mobile-nav-link" onclick="handleMobileNavClick(this)">
+                    <i class="fas fa-eye"></i>
+                    <span>Tes Mata</span>
+                </a>
+                
+                <a href="#jadwal" class="mobile-nav-link" onclick="handleMobileNavClick(this)">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Jadwal Temu</span>
+                </a>
+                
+                <div class="mobile-menu-divider"></div>
+                
+                <a href="test.html" class="mobile-nav-link" onclick="handleMobileNavClick(this)" style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(139, 92, 246, 0.1)); color: #3b82f6; font-weight: 600;">
+                    <i class="fas fa-play-circle" style="color: #3b82f6;"></i>
+                    <span>Mulai Tes Sekarang</span>
+                </a>
+            </div>
+            
+            <!-- Footer -->
+            <div class="mobile-menu-footer">
+                <p class="mobile-footer-text">
+                    <strong>VisiHealth</strong> - Tes kesehatan mata online gratis
+                </p>
+            </div>
+        </div>
+    </div>
 
     <!-- Hero Section -->
  <section class="hero-bg py-20 md:py-18 overflow-hidden">
@@ -793,7 +1256,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['jadwal_form'])) {
                             </li>
                             <li class="flex items-start space-x-3">
                                 <span class="text-blue-500 font-bold mt-1">•</span>
-                                <span class="text-gray-700">Ujian kedua: sebelum mereka mulai sekolah</span>
+                                <span class="text-gray-255">Ujian kedua: sebelum mereka mulai sekolah</span>
                             </li>
                             <li class="flex items-start space-x-3">
                                 <span class="text-blue-500 font-bold mt-1">•</span>
@@ -1064,6 +1527,104 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['jadwal_form'])) {
     </footer>
 
     <script>
+        // Mobile Menu Functionality
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const overlay = document.getElementById('mobile-menu-overlay');
+            const hamburger = document.getElementById('hamburger-menu');
+            const body = document.body;
+            
+            const isActive = mobileMenu.classList.toggle('active');
+            
+            if (isActive) {
+                overlay.classList.add('active');
+                hamburger.classList.add('active');
+                body.classList.add('menu-open');
+            } else {
+                overlay.classList.remove('active');
+                hamburger.classList.remove('active');
+                body.classList.remove('menu-open');
+            }
+        }
+
+        // Handle mobile nav link clicks
+        function handleMobileNavClick(element) {
+            // Remove active class from all links
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Add active class to clicked link
+            element.classList.add('active');
+            
+            // If it's an anchor link, handle smooth scroll
+            const href = element.getAttribute('href');
+            if (href && href.startsWith('#')) {
+                // Close menu first
+                toggleMobileMenu();
+                
+                // Then scroll to target
+                setTimeout(() => {
+                    const targetElement = document.querySelector(href);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }, 300);
+            } else if (href === 'test.html') {
+                // For test page, wait a moment before navigating
+                setTimeout(() => {
+                    toggleMobileMenu();
+                }, 200);
+            }
+        }
+
+        // Close menu on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const mobileMenu = document.getElementById('mobile-menu');
+                if (mobileMenu.classList.contains('active')) {
+                    toggleMobileMenu();
+                }
+            }
+        });
+
+        // Close menu when clicking outside of mobile menu
+        document.addEventListener('click', (e) => {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const hamburger = document.getElementById('hamburger-menu');
+            const overlay = document.getElementById('mobile-menu-overlay');
+            
+            // Check if menu is active
+            if (mobileMenu.classList.contains('active')) {
+                // Check if click is on overlay (outside menu)
+                if (overlay.contains(e.target)) {
+                    toggleMobileMenu();
+                    return;
+                }
+                
+                // Check if click is outside both menu and hamburger button
+                const isClickInsideMenu = mobileMenu.contains(e.target);
+                const isClickOnHamburger = hamburger.contains(e.target) || 
+                                          (hamburger.parentElement && hamburger.parentElement.contains(e.target));
+                
+                // If click is outside menu AND not on hamburger button, close menu
+                if (!isClickInsideMenu && !isClickOnHamburger) {
+                    toggleMobileMenu();
+                }
+            }
+        });
+
+        // Close menu when clicking on overlay
+        document.getElementById('mobile-menu-overlay').addEventListener('click', (e) => {
+            // Only close if click is directly on overlay, not on menu
+            if (e.target === document.getElementById('mobile-menu-overlay')) {
+                toggleMobileMenu();
+            }
+        });
+
         // IMPROVED FAQ functionality
         document.addEventListener('DOMContentLoaded', function() {
             const faqItems = document.querySelectorAll('.faq-item');

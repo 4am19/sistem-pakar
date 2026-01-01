@@ -10,11 +10,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'OPTIONS') {
     exit();
 }
 
-// Koneksi ke database visihealth
+// Koneksi ke database
 $servername = "localhost";
-$username = "root"; // Ganti dengan username database Anda
-$password = ""; // Ganti dengan password database Anda
-$dbname = "visihealth"; // Nama database: visihealth
+$username = "root"; 
+$password = "";
+$dbname = "visihealth";
 
 // Response default
 $response = [
@@ -53,8 +53,7 @@ try {
         throw new Exception('Email harus diisi');
     }
 
-    // Sanitize data
-    // Sanitize name: remove HTML tags, trim whitespace and limit length to 255 characters
+   
     $nama = isset($data['nama']) ? trim(strip_tags($data['nama'])) : '';
     if (mb_strlen($nama) > 255) {
         $nama = mb_substr($nama, 0, 255);
@@ -136,10 +135,10 @@ try {
     }
 
 } catch (PDOException $e) {
-    // Error database
+    // Error koneksi atau query
     error_log("Database error: " . $e->getMessage());
     
-    // Berikan pesan error yang lebih user-friendly
+    // pesan error 
     if ($e->getCode() == 1045) {
         $response['message'] = 'Koneksi database gagal. Periksa username dan password.';
     } elseif ($e->getCode() == 1049) {
@@ -154,12 +153,9 @@ try {
     $response['message'] = $e->getMessage();
 }
 
-// Kirim response
 echo json_encode($response);
 
-/**
- * Fungsi untuk mengecek dan membuat tabel jika tidak ada
- */
+
 function checkAndCreateTable($conn) {
     $checkTable = "SHOW TABLES LIKE 'hasil_tes_mata'";
     $tableExists = $conn->query($checkTable)->rowCount() > 0;

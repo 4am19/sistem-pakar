@@ -8,7 +8,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = mysqli_real_escape_string($conn, $_POST['email']);
     $password = mysqli_real_escape_string($conn, $_POST['password']);
     
-    // Validasi apakah email sudah terdaftar
+    
     $check_query = "SELECT * FROM user WHERE email = '$email'";
     $check_result = mysqli_query($conn, $check_query);
     
@@ -16,10 +16,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $message = "Email sudah digunakan!";
         $message_type = "error";
     } else {
-        // Hash password sebelum disimpan
+       
         $hashed_password = password_hash($password, PASSWORD_DEFAULT);
-        
-        // Query untuk insert data user (gunakan hashed password)
+       
         $insert_query = "INSERT INTO user (nama_lengkap, email, password) 
                         VALUES ('$nama_lengkap', '$email', '$hashed_password')";
         
@@ -27,7 +26,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $message = "Registrasi berhasil! Silakan login.";
             $message_type = "success";
             
-            // Reset form values
             $_POST = array();
         } else {
             $message = "Terjadi kesalahan: " . mysqli_error($conn);
